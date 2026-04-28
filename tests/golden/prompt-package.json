@@ -1,0 +1,95 @@
+{
+  "canonicalJson": {
+    "source_text": "帮我生成一张白色跑鞋的电商主图，纯净渐变背景，高级感，柔光棚拍，适合 Flux、SDXL 和 Pony。",
+    "language": "zh-CN",
+    "task_type": "ecommerce_image",
+    "subject": {
+      "category": "product",
+      "name": "running shoes",
+      "attributes": [
+        "lightweight",
+        "white"
+      ]
+    },
+    "scene": {
+      "location": "studio",
+      "background": "clean gradient",
+      "props": []
+    },
+    "composition": {
+      "shot_type": "hero shot",
+      "angle": "three-quarter",
+      "framing": "balanced"
+    },
+    "style": {
+      "visual_style": "premium commercial photography",
+      "color_palette": [
+        "white"
+      ]
+    },
+    "lighting": {
+      "base": "soft diffused studio lighting",
+      "variants": [
+        "side-lit dramatic lighting",
+        "premium rim lighting",
+        "soft daylight window lighting"
+      ]
+    },
+    "mood": {
+      "base": "premium and trustworthy",
+      "variants": [
+        "calm and elegant",
+        "bold and fashionable",
+        "fresh and optimistic"
+      ]
+    },
+    "quality": {
+      "details": [
+        "sharp focus",
+        "high detail",
+        "commercial quality"
+      ]
+    },
+    "constraints": {
+      "must_include": [],
+      "must_avoid": []
+    },
+    "negative_prompt": "low quality, blurry, distorted product, extra objects, bad anatomy, watermark, text artifacts, cropped subject, damaged packaging, misaligned label, deformed silhouette",
+    "adapter_overrides": {
+      "flux": {},
+      "sdxl": {},
+      "pony": {}
+    },
+    "metadata": {
+      "seed": 12345,
+      "created_at": "2026-04-28T00:00:00.000Z",
+      "version": "v1"
+    }
+  },
+  "renderedPrompts": {
+    "flux": {
+      "positive": "running shoes, lightweight, white, studio, clean gradient, hero shot, three-quarter, balanced, premium commercial photography, white, soft diffused studio lighting, premium and trustworthy, sharp focus, high detail, commercial quality",
+      "negative": "low quality, blurry, distorted product, extra objects, bad anatomy, watermark, text artifacts, cropped subject, damaged packaging, misaligned label, deformed silhouette"
+    },
+    "sdxl": {
+      "positive": "commercial product photo of running shoes, lightweight, white, scene: studio, clean gradient, composition: hero shot, three-quarter, balanced, style: premium commercial photography, white, lighting: soft diffused studio lighting, mood: premium and trustworthy, quality: sharp focus, high detail, commercial quality",
+      "negative": "low quality, blurry, distorted product, extra objects, bad anatomy, watermark, text artifacts, cropped subject, damaged packaging, misaligned label, deformed silhouette"
+    },
+    "pony": {
+      "positive": "score_9, score_8_up, running shoes, lightweight, white, commercial shoot, premium commercial photography, white, studio, clean gradient, soft diffused studio lighting, premium and trustworthy, hero shot, three-quarter, balanced, sharp focus, high detail, commercial quality",
+      "negative": "low quality, blurry, distorted product, extra objects, bad anatomy, watermark, text artifacts, cropped subject, damaged packaging, misaligned label, deformed silhouette"
+    }
+  },
+  "generationParams": {
+    "seed": 12345,
+    "selectedModels": [
+      "flux",
+      "sdxl",
+      "pony"
+    ],
+    "variantSelection": {
+      "lighting": null,
+      "mood": null
+    }
+  }
+}

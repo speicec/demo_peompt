@@ -1,0 +1,14 @@
+﻿{
+    "name":  "prompt-batch-transform-agent",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "No-dependency prompt batch transformation workflow for e-commerce image teams.",
+    "scripts":  {
+                    "start":  "node src/server.js",
+                    "test":  "node tests/run-all.js",
+                    "build":  "node scripts/build.js",
+                    "lint":  "node scripts/lint.js",
+                    "verify":  "node scripts/lint.js \u0026\u0026 node tests/run-all.js \u0026\u0026 node scripts/build.js"
+                }
+}

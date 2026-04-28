@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Batch Transform Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Prompt Workbench</p>
+          <h1>电商提示词批量转化工作流</h1>
+          <p class="subcopy">自然语言 → Canonical JSON → Flux / SDXL / Pony Prompt → Prompt Library</p>
+        </div>
+        <div class="hero-card">
+          <p>支持能力</p>
+          <ul>
+            <li>独立 Negative Prompt</li>
+            <li>Lighting / Mood 三变体</li>
+            <li>Prompt Library 存档复用</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-input">
+          <div class="panel-header">
+            <h2>1. 输入自然语言描述</h2>
+            <span id="status-pill" class="status-pill">待生成</span>
+          </div>
+          <textarea id="source-text" rows="7" placeholder="例如：帮我生成一张白色跑鞋的电商主图，纯净渐变背景，高级感，柔光棚拍，适合 Flux、SDXL 和 Pony。"></textarea>
+          <div class="toolbar grid-2">
+            <label>
+              Seed
+              <input id="seed-input" type="number" value="12345" />
+            </label>
+            <label>
+              图片引用（可选，逗号分隔）
+              <input id="image-input" type="text" placeholder="/images/shoe-v1.png, https://..." />
+            </label>
+          </div>
+          <div class="checkbox-group">
+            <label><input type="checkbox" value="flux" checked /> Flux</label>
+            <label><input type="checkbox" value="sdxl" checked /> SDXL</label>
+            <label><input type="checkbox" value="pony" checked /> Pony</label>
+          </div>
+          <div class="button-row">
+            <button id="generate-button" class="primary">生成 Prompt Package</button>
+            <button id="rerender-button">按当前 JSON 重新渲染</button>
+            <button id="save-button">保存到 Prompt Library</button>
+          </div>
+          <p id="status-message" class="status-message">输入商品、风格、场景、光线等信息后点击生成。</p>
+        </section>
+
+        <section class="panel panel-json">
+          <div class="panel-header">
+            <h2>2. Canonical JSON</h2>
+            <span>可选人工微调</span>
+          </div>
+          <textarea id="json-output" rows="22" spellcheck="false"></textarea>
+        </section>
+
+        <section class="panel panel-prompts">
+          <div class="panel-header">
+            <h2>3. 渲染结果</h2>
+            <span>按模型输出</span>
+          </div>
+          <div id="prompt-results" class="prompt-results"></div>
+        </section>
+
+        <section class="panel panel-variants">
+          <div class="panel-header">
+            <h2>4. Variants</h2>
+            <span>固定 3 个版本</span>
+          </div>
+          <div class="variant-columns">
+            <div>
+              <h3>Lighting</h3>
+              <ul id="lighting-variants"></ul>
+            </div>
+            <div>
+              <h3>Mood</h3>
+              <ul id="mood-variants"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-library">
+          <div class="panel-header">
+            <h2>5. Prompt Library</h2>
+            <button id="refresh-library-button">刷新列表</button>
+          </div>
+          <div class="toolbar grid-2">
+            <label>
+              标签
+              <input id="tag-input" type="text" placeholder="shoes, premium, studio" />
+            </label>
+            <label>
+              参数备注
+              <input id="parameter-note" type="text" placeholder="1024x1024 / steps 30 / cfg 6.5" />
+            </label>
+          </div>
+          <div id="library-list" class="library-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
